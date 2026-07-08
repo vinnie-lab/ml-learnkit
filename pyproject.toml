@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-learnkit"
+version = "0.1.2"
+description = "Machine Learning and Statistical Analysis Toolkit"
+readme = "README.md"
+requires-python = ">3.10"
+license = { text = "MIT" }
+keywords = ["machine learning", "statistics", "regression", "linear regression", "anova", "data science"]
+
+authors = [
+    { name = "Vincent Amonde", email = "vinnyamonde@gmail.com" }
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scipy>=1.13",
+    "seaborn>=0.13",
+    "prettytable",
+]
