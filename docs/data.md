@@ -1,6 +1,6 @@
 # Data Class
 
-**Navigation:** [Main README](../README.md) | [Reader Class](reader.md) | [SimpleLinearRegressor](regression.md)
+**Navigation:** [Main README](https://github.com/vinnie-lab/ml-learnkit) | [Reader Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/reader.md) | [SimpleLinearRegressor](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/regression.md)
 
 ## Overview
 
@@ -104,8 +104,8 @@ for row in rows:
 
 ## Related Documentation
 
-For details on loading data, see [Reader Class](reader.md).
+For details on loading data, see [Reader Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/reader.md).
 
-For fitting regression models with extracted data, see [SimpleLinearRegressor](regression.md).
+For fitting regression models with extracted data, see [SimpleLinearRegressor](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/regression.md).
 
-For the overall package overview, see [Main README](../README.md).
+For the overall package overview, see [Main README](https://github.com/vinnie-lab/ml-learnkit).

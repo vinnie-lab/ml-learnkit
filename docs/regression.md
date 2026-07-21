@@ -1,6 +1,6 @@
 # SimpleLinearRegressor Class
 
-**Navigation:** [Main README](../README.md) | [Reader Class](reader.md) | [Data Class](data.md)
+**Navigation:** [Main README](https://github.com/vinnie-lab/ml-learnkit) | [Reader Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/reader.md) | [Data Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/data.md)
 
 ## Overview
 
@@ -43,6 +43,56 @@ If X and y have different lengths.
 **Description**
 
 Computes the regression coefficients (intercept b₀ and slope b₁) and all supporting sums of squares. This method must be called before any other statistical or diagnostic method.
+
+Calling fit() again resets the previous model state before recalculating the regression.
+
+### predict(X)
+
+Generates predictions from the fitted regression equation.
+
+**Parameters**
+
+X (list of floats)
+Predictor values to score.
+
+**Returns**
+
+List of predicted Y values.
+
+**Raises**
+
+ValueError
+If the model has not been fitted yet.
+
+### test(X, y)
+
+Evaluates the fitted model on a test set without changing the training metrics.
+
+**Parameters**
+
+X (list of floats)
+Predictor values from the test set.
+
+y (list of floats)
+Observed response values from the test set.
+
+**Returns**
+
+A dictionary containing predictions and hold-out metrics:
+
+```python
+{
+    "predictions": list,
+    "mae": float,
+    "mse": float,
+    "rmse": float,
+    "r_squared": float | None
+}
+```
+
+**Description**
+
+This method uses the coefficients learned during fit() and reports hold-out error metrics while leaving the model's regression table, ANOVA values, and diagnostics based on the training set.
 
 ### equation()
 
@@ -179,7 +229,7 @@ All plots are generated using seaborn for consistent styling.
 ## Usage Example
 
 ```python
-from ml_learnkit import Reader, SimpleLinearRegressor
+from ml_learnkit import Reader, Split, SimpleLinearRegressor
 
 # Load data
 reader = Reader()
@@ -188,12 +238,20 @@ data = reader.read_lists(
     columns=["X", "Y"]
 )
 
+# Split data
+splitter = Split()
+dataset = splitter.split(data.get("X"), data.get("Y"), test_size=0.4)
+
 # Fit model
 model = SimpleLinearRegressor()
-model.fit(data.get("X"), data.get("Y"))
+model.fit(dataset["X_train"], dataset["y_train"])
+
+# Test model
+test_results = model.test(dataset["X_test"], dataset["y_test"])
 
 # View results
 print(model.equation())
+print(test_results)
 model.regression_table()
 model.anova()
 model.plot()
@@ -211,6 +269,6 @@ The ANOVA decomposition partitions total sum of squares (SST) into regression su
 
 ## Related Documentation
 
-For loading data into the regressor, see [Reader Class](reader.md) and [Data Class](data.md).
+For loading data into the regressor, see [Reader Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/reader.md) and [Data Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/data.md).
 
-For the overall package overview, see [Main README](../README.md).
+For the overall package overview, see [Main README](https://github.com/vinnie-lab/ml-learnkit).

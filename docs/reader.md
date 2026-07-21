@@ -1,6 +1,6 @@
 # Reader Class
 
-**Navigation:** [Main README](../README.md) | [Data Class](data.md) | [SimpleLinearRegressor](regression.md)
+**Navigation:** [Main README](https://github.com/vinnie-lab/ml-learnkit) | [Data Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/data.md) | [SimpleLinearRegressor](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/regression.md)
 
 ## Overview
 
@@ -61,8 +61,8 @@ data = reader.read_lists(
 
 ## Related Documentation
 
-For details on inspecting and querying the loaded data, see [Data Class](data.md).
+For details on inspecting and querying the loaded data, see [Data Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/data.md).
 
-For a complete workflow example, see [SimpleLinearRegressor](regression.md).
+For a complete workflow example, see [SimpleLinearRegressor](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/regression.md).
 
-For the overall package overview, see [Main README](../README.md).
+For the overall package overview, see [Main README](https://github.com/vinnie-lab/ml-learnkit).

@@ -35,9 +35,25 @@ class SimpleLinearRegressor:
         
         
 
+
+    def _reset_fit_state(self):
+        self._product_Xy = []
+        self._sum_Xy = None
+        self._x_squared = []
+        self._sum_x_squared = None
+        self._y_squared = []
+        self._sum_y_squared = None
+        self._deviation_x_squared = []
+        self._sum_squared_total_X = None
+        self._deviation_y_squared = []
+        self._sum_squared_total_y = None
+        self._model_tabale_data = {}
+
     def fit(self, X, y):
         if len(X) != len(y):
             raise ValueError("X and y must have the same length.")
+
+        self._reset_fit_state()
 
         self.X = X
         self.y = y
@@ -80,6 +96,37 @@ class SimpleLinearRegressor:
         
         
         return self
+
+    def predict(self, X):
+        if self.const is None or self.coeff is None:
+            raise ValueError("Fit the model before calling predict().")
+
+        return [self.const + (self.coeff * x) for x in X]
+
+    def test(self, X, y):
+        if len(X) != len(y):
+            raise ValueError("X and y must have the same length.")
+
+        predictions = self.predict(X)
+        residuals = [actual - predicted for actual, predicted in zip(y, predictions)]
+        absolute_errors = [abs(residual) for residual in residuals]
+        squared_errors = [residual ** 2 for residual in residuals]
+
+        mean_y = sum(y) / len(y)
+        total_sum_squares = sum((actual - mean_y) ** 2 for actual in y)
+        residual_sum_squares = sum(squared_errors)
+        r_squared = None
+
+        if total_sum_squares != 0:
+            r_squared = 1 - (residual_sum_squares / total_sum_squares)
+
+        return {
+            "predictions": predictions,
+            "mae": sum(absolute_errors) / len(absolute_errors),
+            "mse": sum(squared_errors) / len(squared_errors),
+            "rmse": sqrt(sum(squared_errors) / len(squared_errors)),
+            "r_squared": r_squared,
+        }
 
     def table(self):
         table = PrettyTable()

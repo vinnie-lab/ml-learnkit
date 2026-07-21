@@ -29,7 +29,7 @@ Requires Python > 3.10.
 ## Quick Start
 
 ```python
-from ml_learnkit import Reader, SimpleLinearRegressor
+from ml_learnkit import Reader, SimpleLinearRegressor, Split
 
 # Load data
 reader = Reader()
@@ -41,12 +41,20 @@ data = reader.read_lists(
 # Inspect
 data.show()
 
-# Fit model
+# Split data
+split = Split()
+dataset = split.split(data.get("X"), data.get("Y"), test_size=0.4)
+
+# Fit model on train set
 model = SimpleLinearRegressor()
-model.fit(data.get("X"), data.get("Y"))
+model.fit(dataset["X_train"], dataset["y_train"])
+
+# Test model on hold-out set
+test_results = model.test(dataset["X_test"], dataset["y_test"])
 
 # View results
 print(model.equation())
+print(test_results)
 model.regression_table()
 model.anova()
 model.plot()
@@ -56,11 +64,13 @@ model.plot()
 
 Complete documentation for each component:
 
-[Reader Class](docs/reader.md) — Load data from Python lists into structured containers.
+[Reader Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/reader.md) — Load data from Python lists into structured containers.
 
-[Data Class](docs/data.md) — Inspect and query tabular data with formatted output.
+[Data Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/data.md) — Inspect and query tabular data with formatted output.
 
-[SimpleLinearRegressor](docs/regression.md) — Fit and diagnose simple linear regression models.
+[Split Class](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/split.md) — Split X and Y lists into train and test sets.
+
+[SimpleLinearRegressor](https://github.com/vinnie-lab/ml-learnkit/blob/main/docs/regression.md) — Fit and diagnose simple linear regression models.
 
 ## Core Concepts
 
